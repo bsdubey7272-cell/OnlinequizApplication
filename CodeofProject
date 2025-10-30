@@ -1,0 +1,187 @@
+import java.util.*;
+
+class Question {
+    private String questionText;
+    private List<String> options;
+    private int correctOption;
+
+    public Question(String questionText, List<String> options, int correctOption) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctOption = correctOption;
+    }
+
+    public String getQuestionText() {
+        return questionText;
+    }
+
+    public List<String> getOptions() {
+        return options;
+    }
+
+    public boolean isCorrect(int userChoice) {
+        return userChoice == correctOption;
+    }
+}
+
+class User {
+    private String name;
+    private int score;
+
+    public User(String name) {
+        this.name = name;
+        this.score = 0;
+    }
+
+    public void incrementScore() {
+        score++;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getScore() {
+        return score;
+    }
+}
+
+class Quiz {
+    private List<Question> questions;
+
+    public Quiz() {
+        questions = new ArrayList<>();
+        loadQuestions();
+    }
+
+    private void loadQuestions() {
+    
+        questions.add(new Question(
+                "Which language is platform independent?",
+                Arrays.asList("C", "C++", "Java", "Python"), 3));
+
+        questions.add(new Question(
+                "Which keyword is used to inherit a class in Java?",
+                Arrays.asList("extends", "inherits", "super", "this"), 1));
+
+        questions.add(new Question(
+                "Which of these is not a Java feature?",
+                Arrays.asList("Object-oriented", "Portable", "Use of pointers", "Dynamic"), 3));
+
+        questions.add(new Question(
+                "Which method is the entry point of a Java program?",
+                Arrays.asList("start()", "main()", "run()", "execute()"), 2));
+
+        questions.add(new Question(
+                "Which company originally developed Java?",
+                Arrays.asList("Microsoft", "Apple", "Sun Microsystems", "Google"), 3));
+
+        questions.add(new Question(
+                "Who is known as the Father of the Nation in India?",
+                Arrays.asList("Jawaharlal Nehru", "Subhas Chandra Bose", "Mahatma Gandhi", "Sardar Patel"), 3));
+
+        questions.add(new Question(
+                "Which planet is known as the Red Planet?",
+                Arrays.asList("Earth", "Mars", "Venus", "Jupiter"), 2));
+
+        questions.add(new Question(
+                "Who was the first Prime Minister of India?",
+                Arrays.asList("Mahatma Gandhi", "Jawaharlal Nehru", "Sardar Patel", "Indira Gandhi"), 2));
+
+        questions.add(new Question(
+                "Which is the largest ocean in the world?",
+                Arrays.asList("Indian Ocean", "Pacific Ocean", "Atlantic Ocean", "Arctic Ocean"), 2));
+
+        questions.add(new Question(
+                "Who wrote the Indian national anthem?",
+                Arrays.asList("Rabindranath Tagore", "Bankim Chandra Chatterjee", "Sarojini Naidu", "Subhas Chandra Bose"), 1));
+
+        questions.add(new Question(
+                "In which year did India get independence?",
+                Arrays.asList("1942", "1945", "1947", "1950"), 3));
+
+        questions.add(new Question(
+                "Which is the smallest continent by area?",
+                Arrays.asList("Europe", "Australia", "Antarctica", "South America"), 2));
+
+        questions.add(new Question(
+                "Which gas is most abundant in Earth's atmosphere?",
+                Arrays.asList("Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"), 3));
+
+        questions.add(new Question(
+                "Which is the national animal of India?",
+                Arrays.asList("Lion", "Elephant", "Tiger", "Leopard"), 3));
+
+        questions.add(new Question(
+                "Who invented the light bulb?",
+                Arrays.asList("Thomas Edison", "Albert Einstein", "Alexander Bell", "Isaac Newton"), 1));
+    }
+
+    public void start(User user) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("\n===== Starting Quiz =====");
+
+        int qNo = 1;
+        for (Question q : questions) {
+            System.out.println("\nQ" + qNo + ": " + q.getQuestionText());
+            List<String> opts = q.getOptions();
+
+            for (int i = 0; i < opts.size(); i++) {
+                System.out.println((i + 1) + ". " + opts.get(i));
+            }
+
+            int userChoice = 0;
+            while (true) {
+                System.out.print("Your answer (1-" + opts.size() + "): ");
+                try {
+                    userChoice = sc.nextInt();
+                    if (userChoice < 1 || userChoice > opts.size()) throw new Exception();
+                    break;
+                } catch (Exception e) {
+                    System.out.println("⚠ Invalid choice! Please try again.");
+                    sc.nextLine(); // clear buffer
+                }
+            }
+
+            if (q.isCorrect(userChoice))
+                user.incrementScore();
+
+            qNo++;
+        }
+
+        System.out.println("\n===== Quiz Finished =====");
+        System.out.println("✅ " + user.getName() + ", your score: " + user.getScore() + "/" + questions.size());
+
+        if (user.getScore() == questions.size()) {
+            System.out.println("🌟 Excellent! Perfect Score!");
+        } else if (user.getScore() > questions.size() / 2) {
+            System.out.println("👍 Good job! You passed.");
+        } else {
+            System.out.println("💪 Keep practicing to improve!");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("===== Welcome to Online Quiz Application =====");
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();
+
+        User user = new User(name);
+        Quiz quiz = new Quiz();
+        quiz.start(user);
+
+        System.out.println("\nThanks for playing!");
+        System.out.print("Do you want to retry the quiz? (yes/no): ");
+        String retry = sc.next();
+
+        if (retry.equalsIgnoreCase("yes")) {
+            user = new User(name); // reset score
+            quiz.start(user);
+        }
+
+        System.out.println("\nGoodbye 👋");
+    }
+}
